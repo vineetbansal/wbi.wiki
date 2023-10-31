@@ -62,3 +62,22 @@ Volume index	First frame	Direction
 `TimeAlignment/highResTimeTraceAnalysisTriangle4.py 4000 /path/to/data`
 
   4000 = no. of frames to read at once (script divides this by 6 for some reason).
+
+Output of this script:
+
+Assume:
+ - `n_frames` = no. of lines in framesDetails.txt (minus header)
+ - `cmos_frames` = no. of frames in sCMOS_Frames_U16_1024x512.dat
+
+This file `hiResData.mat` with the following data (in format suitable for `scipy.io.load()` and extra dimensions that can be ignored):
+```
+Vectors of size |n_frames|
+xPos, yPos, Z, imageIdx, frameTime
+
+Vector of size |cmos_frames|
+imSTD, imAvg
+
+Vector of size n (<=|cmos_frames|)
+flashLoc
+frame number(s) at which a flash started (the first frame each time we detected a flash)
+```
