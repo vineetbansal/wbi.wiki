@@ -1,0 +1,1 @@
+`TimeAlignment/highResTimeTraceAnalysisTriangle4.py 4000 /path/to/data`
