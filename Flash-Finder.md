@@ -19,14 +19,6 @@ pwd
 
 Why are there 2 Flash Finding scripts (one Python, one Matlab)?
 
-### Python Flash finding
-
-`TimeAlignment/highResTimeTraceAnalysisTriangle4.py 4000 /path/to/data`
-
-  4000 = no. of frames to read at once (script divides this by 6 for some reason).
-
-  `/path/to/data` = where to find `sCMOS_Frames_U16_1024x512.dat`
-
 ### What's inside `/path/to/data` ?
   - `sCMOS_Frames_U16_1024x512.dat`
     - this is actually a serialized numpy array that can be read with `np.fromfile()`, with dtype `np.uint16`
@@ -59,3 +51,9 @@ Frame index	Piezo position (V)	Piezo direction (+-1)	Volume index	Ludl X	Ludl Y
 27608	6.093164	1	-1	80972	44483
 ...
 ```
+
+### Python Flash finding
+
+`TimeAlignment/highResTimeTraceAnalysisTriangle4.py 4000 /path/to/data`
+
+  4000 = no. of frames to read at once (script divides this by 6 for some reason).
