@@ -69,7 +69,7 @@ Assume:
  - `n_frames` = no. of lines in framesDetails.txt (minus header)
  - `cmos_frames` = no. of frames in sCMOS_Frames_U16_1024x512.dat
 
-This file `hiResData.mat` with the following data (in format suitable for `scipy.io.load()` and extra dimensions that can be ignored):
+(1) `hiResData.mat` with the following data (in format suitable for `scipy.io.load()` and extra dimensions that can be ignored):
 ```
 Vectors of size |n_frames|
 xPos, yPos, Z, imageIdx, frameTime
