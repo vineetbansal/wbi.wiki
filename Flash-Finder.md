@@ -22,4 +22,8 @@ Why are there 2 Flash Finding scripts (one Python, one Matlab)?
 ### Python Flash finding
 
 `TimeAlignment/highResTimeTraceAnalysisTriangle4.py 4000 /path/to/data`
+4000 = no. of frames to read at once (script divides this by 6 for some reason).
+`/path/to/data` = where to find `sCMOS_Frames_U16_1024x512.dat`
 
+Looks for `sCMOS_Frames_U16_1024x512.dat`
+  - each frame takes up exactly 1MB of this file.
