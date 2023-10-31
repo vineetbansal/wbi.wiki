@@ -1,3 +1,24 @@
+Assume path to data is `/path/to/data`. `/path/to/data` needs to have `sCMOS_Frames_U16_1024x512.dat` (huge, ~50G) directly inside it.
+
+Slurm script that is submitted to `della`:
+
+```
+pwd
+#### current git: 5e793906a042601884f2fc0699f7c95a0758db0e
+
+#### current git: * master 5e79390 [origin/master: ahead 2] add new pipeline to readme
+####PATH SETUP####03:49PM on October 27, 2023
+export CODE_HOME=/tigress/LEIFER/communalCode
+umask 002 
+####TIME SYNC####03:49PM on October 27, 2023
+sbatch --mem=20000 --time=4:02:00 -J /path/to/data --mail-type=end,fail --mail-user=vineetb@princeton.edu --output="/path/to/data/outputFiles2023-10-27/datFlash-%J.out" --error="/path/to/data/outputFiles2023-10-27/datFlash-%J.err" /tigress/LEIFER/communalCode/3dbrain/PythonSubmissionScripts/runPythonInput.sh "/tigress/LEIFER/communalCode/3dbrain/TimeAlignment/highResTimeTraceAnalysisTriangle4.py 4000 /path/to/data "
+
+sbatch --mem=2000 --time=4:02:00 -J /path/to/data --mail-type=end,fail --mail-user=vineetb@princeton.edu --output="/path/to/data/outputFiles2023-10-27/avFlash-%J.out" --error="/path/to/data/outputFiles2023-10-27/avFlash-%J.err" /tigress/LEIFER/communalCode/3dbrain/PythonSubmissionScripts/runMatlabInput.sh  "multipleAVIFlash('/path/to/data')" 
+pwd
+```
+
+Why are there 2 Flash Finding scripts (one Python, one Matlab)?
+
+### Python 
 `TimeAlignment/highResTimeTraceAnalysisTriangle4.py 4000 /path/to/data`
 
-`/path/to/data` needs to have `sCMOS_Frames_U16_1024x512.dat` (huge, ~50G) directly inside it.
