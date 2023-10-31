@@ -28,4 +28,5 @@ Why are there 2 Flash Finding scripts (one Python, one Matlab)?
   `/path/to/data` = where to find `sCMOS_Frames_U16_1024x512.dat`
 
 Looks for `sCMOS_Frames_U16_1024x512.dat`
+  - this is actually a serialized numpy array that can be read with `np.fromfile()`, with dtype `np.uint16`
   - each frame takes up exactly 1MB of this file.
