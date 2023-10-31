@@ -27,6 +27,35 @@ Why are there 2 Flash Finding scripts (one Python, one Matlab)?
 
   `/path/to/data` = where to find `sCMOS_Frames_U16_1024x512.dat`
 
-Looks for `sCMOS_Frames_U16_1024x512.dat`
-  - this is actually a serialized numpy array that can be read with `np.fromfile()`, with dtype `np.uint16`
-  - each frame is 1024*512 in shape
+### What's inside `/path/to/data` ?
+  - `sCMOS_Frames_U16_1024x512.dat`
+    - this is actually a serialized numpy array that can be read with `np.fromfile()`, with dtype `np.uint16`
+    - each frame is 1024*512 in shape
+  - `framesDetails.txt`
+```
+Timestamp	frameCount
+138.218	27598
+138.223	27599
+138.228	27600
+138.233	27601
+138.238	27602
+138.243	27603
+138.248	27604
+138.253	27605
+138.258	27606
+...
+```
+  - `other-frameSynchronous.txt`
+```
+Frame index	Piezo position (V)	Piezo direction (+-1)	Volume index	Ludl X	Ludl Y
+27600	5.816438	-1	-1	80972	44483	
+27601	5.890210	-1	-1	80972	44483	
+27602	5.963982	-1	-1	80972	44483	
+27603	6.038077	-1	-1	80972	44483	
+27604	6.105728	-1	-1	80972	44483	
+27605	6.145675	-1	-1	80972	44483	
+27606	6.151795	-1	-1	80972	44483	
+27607	6.132144	1	-1	80972	44483	
+27608	6.093164	1	-1	80972	44483
+...
+```
