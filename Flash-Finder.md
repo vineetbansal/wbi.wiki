@@ -1,4 +1,4 @@
-Assume path to data is `/path/to/data`. `/path/to/data` needs to have `sCMOS_Frames_U16_1024x512.dat` (huge, ~50G) directly inside it.
+Assume path to data is `/path/to/data`. `/path/to/data` is the one that has `sCMOS_Frames_U16_1024x512.dat` (huge, ~50G) directly inside it.
 
 Slurm script that is submitted to `della`:
 
