@@ -19,6 +19,7 @@ pwd
 
 Why are there 2 Flash Finding scripts (one Python, one Matlab)?
 
-### Python 
+### Python Flash finding
+
 `TimeAlignment/highResTimeTraceAnalysisTriangle4.py 4000 /path/to/data`
 
