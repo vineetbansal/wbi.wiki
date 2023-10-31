@@ -51,6 +51,11 @@ Frame index	Piezo position (V)	Piezo direction (+-1)	Volume index	Ludl X	Ludl Y
 27608	6.093164	1	-1	80972	44483
 ...
 ```
+  - `other-volumeMetadataUtilities.txt`
+```
+Volume index	First frame	Direction
+```
+  (header with no data in the one example I came across).
 
 ### Python Flash finding
 
