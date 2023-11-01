@@ -1,4 +1,4 @@
-The goal for bead alignment is to get a consistent and ordered grid of point values which allows the program to find the transformations between each of the four channels (brightfield, mCherry, and GCaMP)
+````The goal for bead alignment is to get a consistent and ordered grid of point values which allows the program to find the transformations between each of the four channels (brightfield, mCherry, and GCaMP)
 
 ## /projects/LEIFER/communalCode/3dbrain/PIPELINETRANSITION_convertLabViewOutputFiles.py
     1. Takes the BrainScanner folder path as an command line argument
@@ -12,6 +12,7 @@ The goal for bead alignment is to get a consistent and ordered grid of point val
      5. Saves CameraFrameData in a txt file (CameraFrameData.txt) with headers Total Frames, Saved Frames, DC Offset, Image StDev
      6. Creates file named 'LabJackData.txt' and store np array of 0 in it. 
 
+Note: `handles` structure is automatically generated and updated to store the handles of GUI components in MATLAB. The fields in the `handles` structure are named according to the tags of the corresponding GUI components. Example: if you have a button in your GUI with the tag `button1`, you can access it using `handles.button1`. 
 
 ## /projects/LEIFER/communalCode/3dbrain/Gui/
     1. Sets the variable gut_Singleton to 1 (meaning that GUI should behave as singleton) 
@@ -40,3 +41,4 @@ The goal for bead alignment is to get a consistent and ordered grid of point val
 
 ### function showplots(handles)
       Updates the display of four image plots in the GUI, along with annotations for point. Considered user choices for additional annotations and updates the displayed count of annotated points. This function is typically called in response to user interactions to refresh the display
+
