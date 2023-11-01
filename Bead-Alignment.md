@@ -26,14 +26,17 @@ The goal for bead alignment is to get a consistent and ordered grid of point val
     4. Runs the GUI. If there are output arguments expected (nargout is true/non-zero), it calls gui_mainfcn and assigns the outputs to varargout. If no output arguments are expected, it simply runs gui_mainfcn with the GUI state and any additional input arguments.
 
 ### function alignment_gui_OpeningFcn(hObject, eventdata, handles, varargin)
-    Used to initialize the GUI alignment_gui, set the default command line output, update the handles structure, configure a mouse button down callback, optionally set the mouse pointer appearance, and turn off panning
+      Used to initialize the GUI alignment_gui, set the default command line output, update the handles structure, configure a mouse button down callback, optionally set the mouse pointer appearance, and turn off panning
 
 ### function varargout = alignment_gui_OutputFcn(hObject, eventdata, handles)
-      1. Retrieves the default command line output stored in the handles structure during the opening function and assigns it to the first cell of varargout
-      2. Displays a message to the command window, guiding the user to use "della VNC" and directing them to a specific folder path for testing purposes
-      3. Allows the user to interactively select a folder containing alignment .avi and .dat files. (Remembers the most recently selected folder and updates the application data accordingly.)
-      4. Calls a custom function ExtractAlignmentImagesFromVideoNew to extract images from video and data files. The results are stored in dat_images, avi1_images, and avi0_images.
+      Performs initializations, guides the user for testing purposes, allows the user to select a folder, extracts and organizes image data, initializes GUI components, and updates the initial plots
 
 
+### function left_Callback(hObject, eventdata, handles)
+      Defines a callback function for the left button in the GUI, which decreases the current frame number by one, updates the display, and then updates any plots or images shown in the GUI accordingly
 
+### function right_Callback(hObject, eventdata, handles)
+      Defines a callback function for the right button in the GUI, which increases the current frame number by one, updates the display, and then updates any plots or images shown in the GUI accordingly
 
+### function showplots(handles)
+      Updates the display of four image plots in the GUI, along with annotations for point. Considered user choices for additional annotations and updates the displayed count of annotated points. This function is typically called in response to user interactions to refresh the display
