@@ -1,3 +1,6 @@
+### handles 
+A structure that is automatically generated and updated to store the handles of GUI components in MATLAB. The fields in the handles structure are named according to the tags of the corresponding GUI components. Example: if you have a button in your GUI with the tag button1, you can access it using handles.button1.
+
 ### setappdata
 Stores application-defined data within a graphics object. This allows you to associate extra data with a particular object.
 Example: `setappdata(h, 'dataName', dataValue);`
