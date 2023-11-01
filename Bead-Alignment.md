@@ -12,3 +12,28 @@ The goal for bead alignment is to get a consistent and ordered grid of point val
      5. Saves CameraFrameData in a txt file (CameraFrameData.txt) with headers Total Frames, Saved Frames, DC Offset, Image StDev
      6. Creates file named 'LabJackData.txt' and store np array of 0 in it. 
 
+
+## /projects/LEIFER/communalCode/3dbrain/Gui/
+    1. Sets the variable gut_Singleton to 1 (meaning that GUI should behave as singleton) 
+    2. Creates structure for GUI configuration settings.This includes: 
+            * 'gui_Name': The name of the GUI, set to the name of the MATLAB file (m-file).
+            * 'gui_Singleton': Whether the GUI should be a singleton (set to 1 or 0).
+            * 'gui_OpeningFcn': The function to be called when the GUI is opened.
+            * 'gui_OutputFcn': The function that produces the output from the GUI.
+            * 'gui_LayoutFcn': A function for layout if it's using a custom layout (not used here, set to []).
+            * 'gui_Callback': A placeholder for a callback function (initialized as an empty array).
+    3. If there are input arguments (nargin is true/non-zero) and the first argument is a string (ischar(varargin{1})), this string is converted to a function handle and set as the callback function for the GUI.
+    4. Runs the GUI. If there are output arguments expected (nargout is true/non-zero), it calls gui_mainfcn and assigns the outputs to varargout. If no output arguments are expected, it simply runs gui_mainfcn with the GUI state and any additional input arguments.
+
+### function alignment_gui_OpeningFcn(hObject, eventdata, handles, varargin)
+    Used to initialize the GUI alignment_gui, set the default command line output, update the handles structure, configure a mouse button down callback, optionally set the mouse pointer appearance, and turn off panning
+
+### function varargout = alignment_gui_OutputFcn(hObject, eventdata, handles)
+      1. Retrieves the default command line output stored in the handles structure during the opening function and assigns it to the first cell of varargout
+      2. Displays a message to the command window, guiding the user to use "della VNC" and directing them to a specific folder path for testing purposes
+      3. Allows the user to interactively select a folder containing alignment .avi and .dat files. (Remembers the most recently selected folder and updates the application data accordingly.)
+      4. Calls a custom function ExtractAlignmentImagesFromVideoNew to extract images from video and data files. The results are stored in dat_images, avi1_images, and avi0_images.
+
+
+
+
