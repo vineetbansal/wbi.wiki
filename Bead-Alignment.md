@@ -1,4 +1,4 @@
-````The goal for bead alignment is to get a consistent and ordered grid of point values which allows the program to find the transformations between each of the four channels (brightfield, mCherry, and GCaMP)
+The goal for bead alignment is to get a consistent and ordered grid of point values which allows the program to find the transformations between each of the four channels (brightfield, mCherry, and GCaMP)
 
 ## /projects/LEIFER/communalCode/3dbrain/PIPELINETRANSITION_convertLabViewOutputFiles.py
     1. Takes the BrainScanner folder path as an command line argument
