@@ -7,17 +7,35 @@
 ### submit_segmentationNew.py
 Runs the following command on della: 
 
-`'pwd`
-
-`cd /projects/LEIFER/communalCode/HighMagNeuron/src`
-
-`module load anaconda3/2020.11`
-
-`python submit_pipeline.py --folder /tigress/LEIFER/PanNeuronal/20231024_WBI_test/BrainScanner_20231024_153302
-
-`pwd'`
-
+```
+cd /projects/LEIFER/communalCode/HighMagNeuron/src
+module load anaconda3/2020.11
+python submit_pipeline.py --folder /tigress/LEIFER/PanNeuronal/20231024_WBI_test/BrainScanner_20231024_153302
+```
 
 ### submit_pipeline.py
+1. Loads the [highResData.mat](https://github.com/vineetbansal/wbi/wiki/Flash-Finder#python-flash-finding) and converts it into a dictionary.
+```
+{'__header__': b'MATLAB 5.0 MAT-file Platform: posix, Created on: Tue Nov  7 10:45:39 2023', '__version__': '1.0', '__globals__': [], 'dataAll': array([[(array([[1.0000e+00],
+               [2.0000e+00],
+               [3.0000e+00],            
+               ...,
+               [4.283988],
+               [4.367423],
+               [4.450537]]))                         ]],
+      dtype=[('imageIdx', 'O'), ('frameTime', 'O'), ('flashLoc', 'O'), ('stackIdx', 'O'), ('imSTD', 'O'), ('imAvg', 'O'), ('xPos', 'O'), ('yPos', 'O'), ('Z', 'O')])}
+```
+2. Retrieves the field names from the `dtype` of the `dataAll` array in hiResData dictionary. 
+2. Creates a mapping from field names to their index positions
+2. Runs different sbatch jobs, including: 
+```
+        1. runStraightStart.sh: this runs the `clusterStraightenStart_v2` function with the first argument passed to the shell script - the `BrainScanner` folder in this case (can't find where the clusterStraightenStart_v2 is)
+        2. HighResFlow.py: 
+        3. compile_align_images.py
+        4. neuron_detect_hess.py
 
+### Himag_cline.py
+        1. Generates different folders: Neuron_cline_result (partially empty), ClStraight_{date}
+        2. Generat
 
+    Note: There's an error in line `1951`. The `human_annotate_direction()` is not a function of Neuron_cline class but that of worm_cline.
