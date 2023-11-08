@@ -33,7 +33,7 @@ python submit_pipeline.py --folder /tigress/LEIFER/PanNeuronal/20231024_WBI_test
         2. HighResFlow.py: 
         3. compile_align_images.py
         4. neuron_detect_hess.py
-
+```
 ### Himag_cline.py
         1. Generates different folders: Neuron_cline_result (partially empty), ClStraight_{date}
         2. Runs through every volumes first and asks user to annotate more volumes. 
