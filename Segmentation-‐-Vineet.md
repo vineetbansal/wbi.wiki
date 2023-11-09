@@ -2,8 +2,7 @@
 
 `output_folder` = <input_folder>/output_segment
 
-hiResData.mat has a key `stackIdx` with |`n_frames`| values, each representing a stack index (possibly z-frame indices of the 3d structure?),
-from 1 to z_max.
+hiResData.mat has a key `stackIdx` with |`n_frames`| values, each representing a stack index (possibly z-frame indices of the 3d structure?), say from 1 to `z_max`.
 
 parameters:
   - `num_align` - no. of alignments to create between 1 and `z_max`.
