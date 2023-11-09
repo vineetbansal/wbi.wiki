@@ -16,8 +16,8 @@ output_folder
   - Multiple sbatch jobs for **Alignment** ("`align_<start>_<num_align>`"), that wait for `strait_start` to finish, divide up the range from 1 to `z_max`, each allocated for 4 hours, each running:
     - `python HighResFlow.py --folder <input_folder> --v_idx <start> --len <num_align>`
       - Creates files of the form:
-        - `flow_folder/<yyyymmdd_HHiiss_i.pkl`
-        - `aligned_volume/<yyyymmdd_HHiiss_i.pkl`
+        - `flow_folder/<yyyymmdd_HHiiss_i>.pkl`
+        - `aligned_volume/<yyyymmdd_HHiiss_i>.pkl`
 
   - 1 sbatch job for **Alignment Aggregation** ("`align_compile`") in a 1 hour allocation
     - `python compile_align_images.py --folder <input_folder>`
