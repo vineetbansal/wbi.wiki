@@ -19,6 +19,7 @@ output_folder
   - Multiple sbatch jobs for **Segmentation** ("`seg_<start>_<num_seg>`"), that wait for `align_compile` to finish, divide up the range from 1 to `z_max`, each allocated for 4 hours, each running:
     - `python neuron_detect_hess.py --datafolder <input_folder> --v_idx <start> --len <num_seg> --num_lim <num_lim>`
   - 1 sbatch job for **Segmentation Aggregation**
+    - `runWormCompilePointStats.sh <input_folder>`
     (This seems to be disabled for right now?)
 
   each of these jobs write their stdout/stderr to `<output_folder>`
