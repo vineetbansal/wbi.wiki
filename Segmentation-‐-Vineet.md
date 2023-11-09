@@ -10,7 +10,7 @@ parameters:
   - `num_lim` - some kind of limit passed to the segmentation step (`neuron_detect_hess.py`)
 
 output_folder
-  - 1 sbatch job for **Straightning** ("`strait_start`") in a 1 hour allocation
+  - 1 sbatch job for **Straightening** ("`strait_start`") in a 1 hour allocation
     - `runStraightStartNew.sh <input_folder>` 
       - `matlab clusterStraightenStart_v3 <input_folder>`
   - Multiple sbatch jobs for **Alignment** ("`align_<start>_<num_align>`"), that wait for `strait_start` to finish, divide up the range from 1 to `z_max`, each allocated for 4 hours, each running:
