@@ -1,6 +1,6 @@
 `input_folder` = folder with `hiResData.mat` (traditionally same as input folder for Flash Finder Step)
 
-`output_folder` = <input_folder>/output_segment
+`output_folder` = `<input_folder>/output_segment`
 
 hiResData.mat has a key `stackIdx` with |`n_frames`| values, each representing a stack index (possibly z-frame indices of the 3d structure?), say from 1 to `z_max`.
 
@@ -9,7 +9,7 @@ parameters:
   - `num_seg` - 
 
 output_folder
-  - sbatch job ("`strait_start`") that runs `runStraightStartNew.sh <input_folder>` in a 1 hour allocation
+  - sbatch job for **Straightening** ("`strait_start`") that runs `runStraightStartNew.sh <input_folder>` in a 1 hour allocation
     (writes stdout/stderr to output_folder)
-  - multiple sbatch jobs ("`align_<start>_<n>`"), that wait for `strait_start` to finish, divide up the range from 1 to `z_max`, each allocated for 4 hours, each running:
+  - multiple sbatch jobs for **Alignment** ("`align_<start>_<n>`"), that wait for `strait_start` to finish, divide up the range from 1 to `z_max`, each allocated for 4 hours, each running:
     - `python HighResFlow.py --folder <input_folder> --v_idx <start> --len <n>`
