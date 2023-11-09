@@ -9,7 +9,8 @@ parameters:
   - `num_seg` - no. of segmentations to create between 1 and `z_max`.
 
 output_folder
-  - 1 sbatch job for **Straightening** ("`strait_start`") that runs `runStraightStartNew.sh <input_folder>` in a 1 hour allocation
+  - 1 sbatch job for **Straightning** ("`strait_start`") in a 1 hour allocation
+    - `runStraightStartNew.sh <input_folder>` 
   - multiple sbatch jobs for **Alignment** ("`align_<start>_<n>`"), that wait for `strait_start` to finish, divide up the range from 1 to `z_max`, each allocated for 4 hours, each running:
     - `python HighResFlow.py --folder <input_folder> --v_idx <start> --len <n>`
   - 1 sbatch job for **Alignment Aggregation** ("`align_compile`") in a 1 hour allocation
