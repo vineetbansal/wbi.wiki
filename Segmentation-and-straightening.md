@@ -43,3 +43,5 @@ python submit_pipeline.py --folder /tigress/LEIFER/PanNeuronal/20231024_WBI_test
     Note: There's an error in line `1951`. The `human_annotate_direction()` is not a function of Neuron_cline class but that of worm_cline. If you change the default values of the parameters, lot more errors are likely to emerge. 
 
 There are cases where centerlines are likely to be flipped. In these cases, you are to set the method argument to 2 and set the flip_mode argument to human, which will most likely prompt for some sort of user input. This is supposed to flip centerline in all indices in the range provided through command line arguments
+
+But this requires a trained model to be located in `BrainScanner.../neuron_cline_result/cline_template/tp_2.pt` which is missing. So the entire process fails. 
