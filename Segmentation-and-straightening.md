@@ -35,6 +35,7 @@ python submit_pipeline.py --folder /tigress/LEIFER/PanNeuronal/20231024_WBI_test
         4. neuron_detect_hess.py
 ```
 ### Himag_cline.py
+```
         1. Generates different folders: Neuron_cline_result (partially empty), ClStraight_{date}
         2. Runs through every volumes first and asks user to annotate more volumes. 
         3. Prompts user to annotate centerline by hand, and to plot a polygon of the area containing neurons. 
