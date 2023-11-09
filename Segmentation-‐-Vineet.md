@@ -1,4 +1,5 @@
 `input_folder` = folder with `hiResData.mat` (traditionally same as input folder for Flash Finder Step)
+
 `output_folder` = <input_folder>/output_segment
 
 hiResData.mat has a key `stackIdx` with |`n_frames`| values, each representing a stack index (possibly z-frame indices of the 3d structure?),
