@@ -13,6 +13,7 @@ output_folder
   - 1 sbatch job for **Straightening** ("`strait_start`") in a 1 hour allocation
     - `runStraightStartNew.sh <input_folder>` 
       - `matlab clusterStraightenStart_v3 <input_folder>`
+         produces `startWorkspace.mat` and `LowMag/cam1flashTrack.mat` files.
   - Multiple sbatch jobs for **Alignment** ("`align_<start>_<num_align>`"), that wait for `strait_start` to finish, divide up the range from 1 to `z_max`, each allocated for 4 hours, each running:
     - `python HighResFlow.py --folder <input_folder> --v_idx <start> --len <num_align>`
   - 1 sbatch job for **Alignment Aggregation** ("`align_compile`") in a 1 hour allocation
