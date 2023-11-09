@@ -3,37 +3,41 @@
 2. Identifies the centerlines (perhaps the ventral cord) of the worm's nervous system, which runs down the middle of its brain, using the data collected from high-magnification microscopes. (Perhaps done to gain detailed images or measurements of the worm's neural anatomy. 
 3. After identifying the centerline, the image of the worm's head is manipulated so that this line is straightened. This is done by applying a digital transformation to the image to reorient the head for easier study or comparison.
 
+### Segmentation scripts run on Slurm
 
-### submit_segmentationNew.py
-Runs the following command on della: 
+`input_folder` = folder with `hiResData.mat` (traditionally same as input folder for Flash Finder Step)
 
-```
-cd /projects/LEIFER/communalCode/HighMagNeuron/src
-module load anaconda3/2020.11
-python submit_pipeline.py --folder /tigress/LEIFER/PanNeuronal/20231024_WBI_test/BrainScanner_20231024_153302
-```
+`output_folder` = `<input_folder>/output_segment`
 
-### submit_pipeline.py
-1. Loads the [highResData.mat](https://github.com/vineetbansal/wbi/wiki/Flash-Finder#python-flash-finding) and converts it into a dictionary.
-```
-{'__header__': b'MATLAB 5.0 MAT-file Platform: posix, Created on: Tue Nov  7 10:45:39 2023', '__version__': '1.0', '__globals__': [], 'dataAll': array([[(array([[1.0000e+00],
-               [2.0000e+00],
-               [3.0000e+00],            
-               ...,
-               [4.283988],
-               [4.367423],
-               [4.450537]]))                         ]],
-      dtype=[('imageIdx', 'O'), ('frameTime', 'O'), ('flashLoc', 'O'), ('stackIdx', 'O'), ('imSTD', 'O'), ('imAvg', 'O'), ('xPos', 'O'), ('yPos', 'O'), ('Z', 'O')])}
-```
-2. Retrieves the field names from the `dtype` of the `dataAll` array in hiResData dictionary. 
-2. Creates a mapping from field names to their index positions
-2. Runs different sbatch jobs, including: 
-```
-        1. runStraightStart.sh: this runs the `clusterStraightenStart_v2` function with the first argument passed to the shell script - the `BrainScanner` folder in this case (can't find where the clusterStraightenStart_v2 is)
-        2. HighResFlow.py: 
-        3. compile_align_images.py
-        4. neuron_detect_hess.py
-```
+hiResData.mat has a key `stackIdx` with |`n_frames`| values, each representing a stack index (possibly z-frame indices of the 3d structure?), say from 1 to `z_max`.
+
+parameters:
+  - `num_align` - no. of alignments to handle in one go, between 1 and `z_max`.
+  - `num_seg` - no. of segmentations to handle in one go, between 1 and `z_max`.
+  - `num_lim` - some kind of limit passed to the segmentation step (`neuron_detect_hess.py`)
+
+output_folder
+  - 1 sbatch job for **Straightening** ("`strait_start`") in a 1 hour allocation
+    - `runStraightStartNew.sh <input_folder>` -> `matlab clusterStraightenStart_v3 <input_folder>`
+         - produces `startWorkspace.mat` and `LowMag/cam1flashTrack.mat` files.
+  - Multiple sbatch jobs for **Alignment** ("`align_<start>_<num_align>`"), that wait for `strait_start` to finish, divide up the range from 1 to `z_max`, each allocated for 4 hours, each running:
+    - `python HighResFlow.py --folder <input_folder> --v_idx <start> --len <num_align>`
+      - Creates files of the form:
+        - `flow_folder/<yyyymmdd_HHiiss_i>.pkl`
+        - `aligned_volume/<yyyymmdd_HHiiss_i>.pkl`
+
+  - 1 sbatch job for **Alignment Aggregation** ("`align_compile`") in a 1 hour allocation
+    - `python compile_align_images.py --folder <input_folder>`
+      - Simply lists all `*.pkl` files in `aligned_volumes/` folder and saves as `aligned_volumes/filenames.pkl`
+
+  - Multiple sbatch jobs for **Segmentation** ("`seg_<start>_<num_seg>`"), that wait for `align_compile` to finish, divide up the range from 1 to `z_max`, each allocated for 4 hours, each running:
+    - `python neuron_detect_hess.py --datafolder <input_folder> --v_idx <start> --len <num_seg> --num_lim <num_lim>`
+  - 1 sbatch job for **Segmentation Aggregation**
+    - `runWormCompilePointStats.sh <input_folder>`
+    (This seems to be disabled for right now?)
+
+  each of these jobs write their stdout/stderr to `<output_folder>`
+
 ### Himag_cline.py
 ```
         1. Generates different folders: Neuron_cline_result (partially empty), ClStraight_{date}
