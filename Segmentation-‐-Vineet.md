@@ -5,8 +5,8 @@
 hiResData.mat has a key `stackIdx` with |`n_frames`| values, each representing a stack index (possibly z-frame indices of the 3d structure?), say from 1 to `z_max`.
 
 parameters:
-  - `num_align` - no. of alignments to create between 1 and `z_max`.
-  - `num_seg` - no. of segmentations to create between 1 and `z_max`.
+  - `num_align` - no. of alignments to handle in one go, between 1 and `z_max`.
+  - `num_seg` - no. of segmentations to handle in one go, between 1 and `z_max`.
   - `num_lim` - some kind of limit passed to the segmentation step (`neuron_detect_hess.py`)
 
 output_folder
