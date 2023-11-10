@@ -6,6 +6,7 @@
     4. 
 
 ### Terminal 1:
+```
 0,1. module load anaconda 
 0,2. tigress/LEIFER/communalCode/3dbrain/PythonSubmissionScripts/wormAnalysis_makefile_forTigressdata2.sh
 1,8. cd /projects/LEIFER/communalCode/3dbrain
@@ -13,12 +14,13 @@
 2,12. cd /projects/LEIFER/communalCode/3dbrain/PythonSubmissionScripts/
 2,13. python submitWormFlashFinderNew.py
 2,14. Follow steps 1 - 2 from FlashFinder section. 
-
+```
 
 
 ### Terminal 2: 
+```
 0,3. ssh <username>@della
-
+```
 
 ### Terminal 3: 
 ```
