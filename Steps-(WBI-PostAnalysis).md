@@ -18,7 +18,7 @@
 
 ### Terminal 3: 
 0. usr/licensed/matlab-R2021b/bin/matlab
-        * Open Matlab
+       ## * Open Matlab
                 0. Navigate to projects/LEIFER/communalCode
                 0. path(pathdef)
                 0. cd 3dbrain
