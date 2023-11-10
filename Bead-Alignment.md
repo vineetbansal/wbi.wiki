@@ -11,6 +11,15 @@ The goal for bead alignment is to get a consistent and ordered grid of point val
             * The fourth column is filled with the value 1.
      5. Saves CameraFrameData in a txt file (CameraFrameData.txt) with headers Total Frames, Saved Frames, DC Offset, Image StDev
      6. Creates file named 'LabJackData.txt' and store np array of 0 in it. 
+```
+-------------------------------------------------------
+| Input              | Output                          |
+-------------------------------------------------------
+|BrainScanner Folder | BrainScanner/CameraData.txt     |
+-------------------------------------------------------
+|                    | BrainScanner/LabJackData.txt   |
+-------------------------------------------------------
+```
 
 Note: `handles` structure is automatically generated and updated to store the handles of GUI components in MATLAB. The fields in the `handles` structure are named according to the tags of the corresponding GUI components. Example: if you have a button in your GUI with the tag `button1`, you can access it using `handles.button1`. 
 
