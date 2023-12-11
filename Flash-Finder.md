@@ -81,3 +81,8 @@ Vector of size n (<=|cmos_frames|)
 flashLoc
 frame number(s) at which a flash started (the first frame each time we detected a flash)
 ```
+
+### MATLAB Flash finding
+
+In the `LowMagBrain*` folder inside `/path/to/data`, look for `*.avi` files.
+Let's say we find `cam1.avi` -> generate `cam1flashTrack.mat` right next to it. This is an array going from 1..n_frames, with the values a the average intensity of the red channel (first of 3 channels) of the corresponding avi frame.
